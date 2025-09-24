@@ -1,0 +1,303 @@
+<!--odoo>
+    <data>
+        <template id="report_delivery_order" name="Delivery Order">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="web.external_layout">
+                        <div class="page" style="font-family: Arial, sans-serif; padding: 20px;">
+                            <div class="row text-center" style="margin-bottom: 20px;">
+                                <h2>Goods Delivery Note</h2>
+                                <div class="row" style="font-size: 12px; margin-bottom: 20px;">
+
+                                    <div class="col-6">
+                                        <div class="row">
+                                            <div class="col-12">
+                                                <strong>Document No:</strong>
+                                                DIT/FN/DF/4/7
+                                            </div>
+                                            <div class="col-12">
+                                                <strong>Effective Date:</strong>
+                                                DI/1/2022
+                                            </div>
+                                            <div class="col-12">
+                                                <strong>Issue No:</strong>
+                                                ID2
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="col-6">
+                                        <div class="row">
+                                            <div class="col-12">
+                                                <strong>Credit Sales Invoice No:</strong>
+                                                <span t-field="doc.credit_sales_invoice_no"/>
+                                            </div>
+                                            <div class="col-12">
+                                                <strong>Customer's Ref:</strong>
+                                                <span t-field="doc.customer_ref"/>
+                                            </div>
+                                            <div class="col-12">
+                                                <strong>Chamber:</strong>
+                                                <span t-field="doc.chamber"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <table class="table table-bordered" style="width: 100%; border-collapse: collapse;">
+                                    <thead>
+                                        <tr>
+                                            <th style="border: 1px solid #ddd; padding: 8px; text-align: left;">S/N</th>
+                                            <th style="border: 1px solid #ddd; padding: 8px; text-align: left;">Code No.
+                                            </th>
+                                            <th style="border: 1px solid #ddd; padding: 8px; text-align: left;">
+                                                Description
+                                            </th>
+                                            <th style="border: 1px solid #ddd; padding: 8px; text-align: left;">Unit of
+                                                measure
+                                            </th>
+                                            <th style="border: 1px solid #ddd; padding: 8px; text-align: left;">Batch
+                                                No.
+                                            </th>
+                                            <th style="border: 1px solid #ddd; padding: 8px; text-align: left;">Exp Date
+                                            </th>
+                                            <th style="border: 1px solid #ddd; padding: 8px; text-align: left;">Qty.
+                                            </th>
+                                            <th style="border: 1px solid #ddd; padding: 8px; text-align: left;">Unit
+                                                Price
+                                            </th>
+                                            <th style="border: 1px solid #ddd; padding: 8px; text-align: left;">Total
+                                                Price
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr t-foreach="doc.move_ids_without_package" t-as="move">
+                                            <td style="border: 1px solid black; padding: 8px;">
+                                                <span t-esc="move.sequence"/>
+                                            </td>
+                                            <td style="border: 1px solid black; padding: 8px;">
+                                                <span t-field="move.product_id.default_code"/>
+                                            </td>
+
+                                            <td style="border: 1px solid black; padding: 8px;">
+                                                <span t-field="move.product_id.display_name"/>
+                                            </td>
+                                            <td style="border: 1px solid black; padding: 8px;">
+                                                <span t-field="move.product_uom"/>
+                                            </td>
+                                            <td style="border: 1px solid black; padding: 8px;">
+                                                <span t-foreach="move.move_line_ids" t-as="ml" t-esc="ml.lot_id.name"/>
+                                            </td>
+                                            <td style="border: 1px solid #ddd; padding: 8px;">
+                                                <t t-if="move.lot_id and move.lot_id.life_date"
+                                                   t-esc="move.lot_id.life_date.strftime('%Y-%m-%d')"/>
+                                                <t t-elif="move.lot_id and move.expiration_date"
+                                                   t-esc="move.expiration_date.strftime('%Y-%m-%d')"
+                                                   t-else-valid="True"/>
+
+                                            </td>
+                                            <td style="border: 1px solid black; padding: 8px;">
+                                                <span t-field="move.product_uom_qty"/>
+                                            </td>
+                                            <td style="border: 1px solid black; padding: 8px;">
+                                                <span t-field="move.price_unit"/>
+                                            </td>
+                                            <td style="border: 1px solid black; padding: 8px;">
+                                                <span t-esc="move.price_unit * move.product_uom_qty"/>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+
+                                <div class="signatures" style="margin-top: 50px;">
+                                    <div style="float: left; width: 30%;">
+                                        <p>Name
+                                            <span t-field="doc.prepared_by"/>
+                                        </p>
+                                        <p>Identification No
+                                            <span t-field="doc.identification_no"/>
+                                        </p>
+                                    </div>
+                                    <div style="clear: both;"></div>
+                                </div-->
+                                <!--div class="row" style="margin-top: 50px;">
+                                    <div class="col-6">
+                                        <strong>Requested By:</strong>
+                                        ________________
+                                        <br/>
+                                        <strong>Signature:</strong>
+                                        ________________
+                                        <br/>
+                                        <strong>Date:</strong>
+                                        ________________
+                                    </div>
+                                    <div class="col-6">
+                                        <strong>Approved By:</strong>
+                                        ________________
+                                        <br/>
+                                        <strong>Signature:</strong>
+                                        ________________
+                                        <br/>
+                                        <strong>Date:</strong>
+                                        ________________
+                                    </div>
+                                </div>
+                                <div class="row">
+
+                                    <div class="col-md-6 signature-section">
+                                        <strong>Requested By:</strong>
+                                        ________________
+                                        <br/>
+                                        <strong>Signature:</strong>
+                                        ________________
+                                        <br/>
+                                        <strong>Date:</strong>
+                                        ________________
+                                    </div>
+
+
+                                    <div class="col-md-6 signature-section">
+                                        <strong>Approved By:</strong>
+                                        ________________
+                                        <br/>
+                                        <strong>Signature:</strong>
+                                        ________________
+                                        <br/>
+                                        <strong>Date:</strong>
+                                        ________________
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+    </data>
+
+    <record id="action_report_delivery_order" model="ir.actions.report">
+        <field name="name">Delivery</field>
+        <field name="model">stock.picking</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">store_request.report_delivery_order</field>
+        <field name="report_file">store_request.report_delivery_order</field>
+        <field name="binding_model_id" ref="model_stock_picking"/>
+        <field name="binding_type">report</field>
+
+    </record>
+</odoo-->
+<odoo>
+    <data>
+        <template id="report_delivery_order" name="Delivery Order">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="web.external_layout">
+                        <div class="page" style="font-family: Arial, sans-serif; padding: 20px;">
+                            <!-- Header with Company Logo and Details -->
+                            <div class="row text-center" style="margin-bottom: 20px;">
+                                <img t-att-src="'/logo'" style="max-width: 150px; margin-bottom: 10px;" alt="Company Logo"/>
+                                <p><strong>Delta Instruments Technology PLC</strong></p>
+                                <p>address: Bole Road, Near Bole Medhanialem, Abyssinia Plaza #504</p>
+                                <p>office phone: +251 11 371 3755 | Cell phone: 0966237236</p>
+                                <p>Email: info@deltatechafrica.com</p>
+                            </div>
+
+                            <!-- Title -->
+                            <div class="row text-center" style="margin-bottom: 20px;">
+                                <h2>Goods Delivery Note</h2>
+                            </div>
+
+                            <!-- Customer Info Section -->
+                            <div class="customer-info" style="margin-bottom: 20px;">
+                                <p><strong>To:</strong> <span t-field="doc.partner_id.display_name"/></p>
+                                <p t-if="doc.origin"><strong>Sales No:</strong> <span t-field="doc.origin"/></p>
+                                <p t-if="doc.name"><strong>Document No:</strong> <span t-field="doc.name"/></p>
+                                <p t-if="doc.scheduled_date"><strong>Effective Date:</strong> <span t-field="doc.scheduled_date"/></p>
+                            </div>
+
+                            <!-- Product Table -->
+                            <table class="table" style="width: 100%; border-collapse: collapse; margin-bottom: 30px;">
+                                <thead>
+                                    <tr style="background-color: #003087; color: white;">
+                                        <th style="border: 1px solid #000; padding: 8px; text-align: left;">S/N</th>
+                                        <th style="border: 1px solid #000; padding: 8px; text-align: left;">P/N</th>
+                                        <th style="border: 1px solid #000; padding: 8px; text-align: left;">DESCRIPTION</th>
+                                        <th style="border: 1px solid #000; padding: 8px; text-align: left;">Qty.</th>
+                                        <th style="border: 1px solid #000; padding: 8px; text-align: left;">Lot No.</th>
+                                        <th style="border: 1px solid #000; padding: 8px; text-align: left;">Expiry Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="doc.move_ids_without_package" t-as="move" t-if="move.state != 'cancel'">
+                                        <td style="border: 1px solid #000; padding: 8px;">
+                                            <span t-esc="move_line_index"/>
+                                        </td>
+                                        <td style="border: 1px solid #000; padding: 8px;">
+                                            <span t-field="move.product_id.default_code"/>
+                                        </td>
+                                        <td style="border: 1px solid #000; padding: 8px;">
+                                            <span t-field="move.product_id.display_name"/>
+                                        </td>
+                                        <td style="border: 1px solid #000; padding: 8px;">
+                                            <span t-field="move.product_uom_qty"/>
+                                        </td>
+                                        <td style="border: 1px solid #000; padding: 8px;">
+                                            <t t-set="lot_names" t-value="[]"/>
+                                            <t t-foreach="move.move_line_ids" t-as="ml">
+                                                <t t-if="ml.lot_id">
+                                                    <t t-set="lot_names" t-value="lot_names + [ml.lot_id.name]"/>
+                                                </t>
+                                            </t>
+                                            <span t-esc="', '.join(lot_names)"/>
+                                        </td>
+                                        <td style="border: 1px solid #000; padding: 8px;">
+                                            <t t-set="expiry_dates" t-value="[]"/>
+                                            <t t-foreach="move.move_line_ids" t-as="ml">
+                                                <t t-if="ml.lot_id and ml.lot_id.life_date">
+                                                    <t t-set="expiry_dates" t-value="expiry_dates + [ml.lot_id.life_date.strftime('%Y-%m-%d')]"/>
+                                                </t>
+                                            </t>
+                                            <span t-esc="', '.join(expiry_dates)"/>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <!-- Signatures Section -->
+                            <div class="row" style="margin-top: 50px;">
+                                <div class="col-6">
+                                    <strong>Requested By:</strong> ________________<br/>
+                                    <strong>Signature:</strong> ________________<br/>
+                                    <strong>Date:</strong> ________________
+                                </div>
+                                <div class="col-6">
+                                    <strong>Approved By:</strong> ________________<br/>
+                                    <strong>Signature:</strong> ________________<br/>
+                                    <strong>Date:</strong> ________________
+                                </div>
+                            </div>
+
+                            <!-- Footer with Contact Info -->
+                            <div class="row text-center" style="margin-top: 50px; font-size: 12px;">
+                                <p>office phone: +251 11 371 3755 | Cell phone: 0966237236</p>
+                                <p>Email: info@deltatechafrica.com</p>
+                            </div>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+    </data>
+
+    <record id="action_report_delivery_order" model="ir.actions.report">
+        <field name="name">Delivery</field>
+        <field name="model">stock.picking</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">store_request.report_delivery_order</field>
+        <field name="report_file">store_request.report_delivery_order</field>
+        <field name="binding_model_id" ref="model_stock_picking"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_goods_receiving">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <!-- Header -->
+                        <div class="header" style="text-align: center; margin-bottom: 20px;">
+                            <img t-if="o.company_id.logo" t-att-src="'data:image/png;base64,%s' % o.company_id.logo" style="max-height: 50px;"/>
+                            <h2>Delta Instruments Technology PLC</h2>
+                            <h3>Goods Receiving Voucher</h3>
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <tr>
+                                    <td style="width: 20%;">Document No: DIT/ST/OF/23</td>
+                                    <td style="width: 20%;">Effective Date: 01/11/2022</td>
+                                    <td style="width: 20%;">Issue No: 01</td>
+                                    <td style="width: 40%; text-align: right;">Page | 1</td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <!-- Top Fields -->
+                        <p style="margin-bottom: 10px;">
+                            I the undersigned have checked and received below listed items in the name of Delta Instruments Technology.
+                        </p>
+                        <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
+                            <tr>
+                                <td style="width: 15%; border: 1px solid black; padding: 5px;">
+                                    License No. <span t-field="o.license_no or ''"/></td>
+                                <td style="width: 15%; border: 1px solid black; padding: 5px;">PO No <span t-field="o.origin or ''"/></td>
+                                <td style="width: 70%; border: 1px solid black; padding: 5px;">
+                                    Supplier’s Name <span t-field="o.partner_id.name"/> Country of origin <span t-field="o.country_of_origin or ''"/>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <!-- Items Table -->
+                        <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
+                            <thead>
+                                <tr style="background-color: #f0f0f0;">
+                                    <th style="border: 1px solid black; padding: 8px;">#</th>
+                                    <th style="border: 1px solid black; padding: 8px;">Description/Name Strength and dosage form of drug</th>
+                                    <th style="border: 1px solid black; padding: 8px;">Item ID</th>
+                                    <th style="border: 1px solid black; padding: 8px;">Unit</th>
+                                    <th style="border: 1px solid black; padding: 8px;">Qty</th>
+                                    <th style="border: 1px solid black; padding: 8px;">Batch No.</th>
+                                    <th style="border: 1px solid black; padding: 8px;">Expire Date</th>
+                                    <th style="border: 1px solid black; padding: 8px;">Unit Price</th>
+                                    <th style="border: 1px solid black; padding: 8px;">Total Price</th>
+                                    <th style="border: 1px solid black; padding: 8px;">Remark</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="o.move_ids_without_package" t-as="move" t-index="index">
+                                    <tr>
+                                        <td style="border: 1px solid black; padding: 5px;"><t t-esc="index + 1"/></td>
+                                        <td style="border: 1px solid black; padding: 5px;"><t t-esc="move.product_id.detailed_description or move.product_id.name"/></td>
+                                        <td style="border: 1px solid black; padding: 5px;"><t t-esc="move.product_id.default_code or ''"/></td>
+                                        <td style="border: 1px solid black; padding: 5px;"><t t-esc="move.product_uom.name"/></td>
+                                        <td style="border: 1px solid black; padding: 5px;"><t t-esc="move.product_uom_qty"/></td>
+                                        <td style="border: 1px solid black; padding: 5px;"><t t-esc="move.lot_id.name or ''"/></td>
+                                        <td style="border: 1px solid black; padding: 5px;"><t t-esc="move.lot_id.use_date or ''" t-options="{'widget': 'date'}"/></td>
+                                        <td style="border: 1px solid black; padding: 5px;"><t t-esc="move.price_unit or 0" t-options="{'widget': 'monetary'}"/></td>
+                                        <td style="border: 1px solid black; padding: 5px;"><t t-esc="move.price_unit * move.product_uom_qty or 0" t-options="{'widget': 'monetary'}"/></td>
+                                        <td style="border: 1px solid black; padding: 5px;"><t t-esc="move.note or ''"/></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+
+                        <!-- Date and Ref -->
+                        <table style="width: 100%; margin-bottom: 20px;">
+                            <tr>
+                                <td style="width: 50%;">Date <span t-field="o.date_done" t-options="{'widget': 'date'}"/></td>
+                                <td style="width: 50%;">Ref.TT/L/C Invoice No. <span t-field="o.backorder_id.name or ''"/></td>
+                            </tr>
+                        </table>
+
+                        <!-- Signatures -->
+                        <table style="width: 100%; border-collapse: collapse; margin-bottom: 10px;">
+                            <tr>
+                                <td style="width: 40%; border: 1px solid black; padding: 20px; vertical-align: top;">
+                                    Receivers /Store Keeper's: Name ____________________<br/>
+                                    Sign __________________
+                                </td>
+                                <td style="width: 10%;"></td>
+                                <td style="width: 40%; border: 1px solid black; padding: 20px; vertical-align: top;">
+                                    Approved by______________________________<br/>
+                                    Sign __________________
+                                </td>
+                            </tr>
+                        </table>
+
+                        <!-- Distribution -->
+                        <p>Distribution: Original -Accounts, 1st Copy - Procurement, 2nd Copy - Regulatory, 3rd Copy - Store, 4th Copy - Pad</p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <!-- Paper format for A4 portrait -->
+    <!--record id="paperformat_grv" model="report.paperformat">
+        <field name="name">GRV Standard</field>
+        <field name="default_paperformat_id" ref="base.paperformat_a4"/>
+        <field name="margin_top">20</field>
+        <field name="margin_bottom">20</field>
+        <field name="margin_left">10</field>
+        <field name="margin_right">10</field>
+        <field name="orientation">Portrait</field>
+    </record-->
+    <record id="action_report_goods_receiving" model="ir.actions.report">
+            <field name="name">Goods Receiving Report</field>
+            <field name="model">stock.picking</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">store_request.report_goods_receiving_document</field>
+            <field name="report_file">store_request.report_goods_receiving_document</field>
+            <field name="binding_model_id" ref="model_stock_picking"/>
+            <field name="binding_type">report</field>
+            <field name="print_report_name">'GRF - %s' % (object.name)</field>
+        </record>
+</odoo>

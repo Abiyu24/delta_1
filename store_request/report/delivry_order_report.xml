@@ -1,0 +1,131 @@
+<odoo>
+    <data>
+        <template id="report_delivery_order" name="Delivery Order">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="web.external_layout">
+                        <div class="page" style="font-family: Arial, sans-serif; padding: 20px;">
+                            <!-- First Page Header -->
+                            <div class="row text-center" style="margin-bottom: 20px;">
+                                <h2>Goods Delivery Note</h2>
+                            </div>
+                            <div class="row" style="margin-top: 50px;">
+                                <!-- Left Column -->
+                                <div class="col-6">
+                                    <p>
+                                        <strong>To:</strong>
+                                        <span t-field="doc.partner_id.display_name"/>
+                                    </p>
+                                    <p t-if="doc.origin">
+                                        <strong>Sales No:</strong>
+                                        <span t-field="doc.origin"/>
+                                    </p>
+                                </div>
+
+                                <!-- Right Column -->
+                                <div class="col-6">
+                                    <p t-if="doc.name">
+                                        <strong>Document No:</strong>
+                                        <span t-field="doc.name"/>
+                                    </p>
+                                    <p t-if="doc.scheduled_date">
+                                        <strong>Effective Date:</strong>
+                                        <span t-field="doc.scheduled_date"/>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Simplified Table matching PDF format -->
+                            <table class="table" style="width: 100%; border-collapse: collapse; margin-bottom: 30px;">
+                                <thead>
+                                    <tr>
+                                        <th style="border: 1px solid #000; padding: 8px; text-align: left;">S/N</th>
+                                        <th style="border: 1px solid #000; padding: 8px; text-align: left;">P/N</th>
+                                        <th style="border: 1px solid #000; padding: 8px; text-align: left;">
+                                            DESCRIPTION
+                                        </th>
+                                        <th style="border: 1px solid #000; padding: 8px; text-align: left;">Qty.</th>
+                                        <th style="border: 1px solid #000; padding: 8px; text-align: left;">Lot No.</th>
+                                        <th style="border: 1px solid #000; padding: 8px; text-align: left;">Expiry
+                                            Date
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="doc.move_ids_without_package" t-as="move"
+                                        t-if="move.state != 'cancel'">
+                                        <td style="border: 1px solid #000; padding: 8px;">
+                                            <span t-esc="move_line_index"/>
+                                        </td>
+                                        <td style="border: 1px solid #000; padding: 8px;">
+                                            <span t-field="move.product_id.default_code"/>
+                                        </td>
+                                        <td style="border: 1px solid #000; padding: 8px;">
+                                            <span t-field="move.product_id.display_name"/>
+                                        </td>
+                                        <td style="border: 1px solid #000; padding: 8px;">
+                                            <span t-field="move.product_uom_qty"/>
+                                        </td>
+                                        <td style="border: 1px solid #000; padding: 8px;">
+                                            <t t-set="lot_names" t-value="[]"/>
+                                            <t t-foreach="move.move_line_ids" t-as="ml">
+                                                <t t-if="ml.lot_id">
+                                                    <t t-set="lot_names" t-value="lot_names + [ml.lot_id.name]"/>
+                                                </t>
+                                            </t>
+                                            <span t-esc="', '.join(lot_names)"/>
+                                        </td>
+                                        <td style="border: 1px solid #000; padding: 8px;">
+                                            <t t-set="expiry_dates" t-value="[]"/>
+                                            <t t-foreach="move.move_line_ids" t-as="ml">
+                                                <t t-if="ml.lot_id and ml.lot_id.life_date">
+                                                    <t t-set="expiry_dates"
+                                                       t-value="expiry_dates + [ml.lot_id.life_date.strftime('%Y-%m-%d')]"/>
+                                                </t>
+                                            </t>
+                                            <span t-esc="', '.join(expiry_dates)"/>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <!-- Signatures Section -->
+                            <div class="row" style="margin-top: 50px;">
+                                <div class="col-6">
+                                    <strong>Requested By:</strong>
+                                    ________________
+                                    <br/>
+                                    <strong>Signature:</strong>
+                                    ________________
+                                    <br/>
+                                    <strong>Date:</strong>
+                                    ________________
+                                </div>
+                                <div class="col-6">
+                                    <strong>Approved By:</strong>
+                                    ________________
+                                    <br/>
+                                    <strong>Signature:</strong>
+                                    ________________
+                                    <br/>
+                                    <strong>Date:</strong>
+                                    ________________
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+    </data>
+
+    <record id="action_report_delivery_order" model="ir.actions.report">
+        <field name="name">Delivery</field>
+        <field name="model">stock.picking</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">store_request.report_delivery_order</field>
+        <field name="report_file">store_request.report_delivery_order</field>
+        <field name="binding_model_id" ref="model_stock_picking"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

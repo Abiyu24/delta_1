@@ -1,0 +1,444 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Document Content: Replicates the PDF layout -->
+    <template id="custom_purchase_order.report_import_checklist_document">
+        <t t-call="web.external_layout">
+            <main>
+                <div class="header" style="text-align: center; margin-bottom: 20px;">
+                    <img t-if="True" t-att-src="'/import_checklist/static/src/img/delta_logo.png'"
+                         style="width: 100px; height: auto;"/>
+                    <h1>Delta Instruments Technology PLC</h1>
+                    <table style="width: 100%; text-align: right;">
+                        <tr>
+                            <td>Document No: DIT/PL/OF/43</td>
+                        </tr>
+                        <tr>
+                            <td>Effective Date: 01/11/2022</td>
+                        </tr>
+                        <tr>
+                            <td>Issue No: 01</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="page">
+                    <h2 style="text-align: center;">Import Process Checklist</h2>
+                    <table class="table table-bordered" style="width: 100%; border-collapse: collapse;">
+                        <thead>
+                            <tr>
+                                <th>S/N</th>
+                                <th>Import Activities</th>
+                                <th>Resp. Person</th>
+                                <th>Date</th>
+                                <th>Sig.</th>
+                                <th>Remarks</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Purchase Preparation Step -->
+                            <tr>
+                                <td colspan="6" style="font-weight: bold; background-color: #f0f0f0;">Purchase
+                                    Preparation
+                                    Step
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>1</td>
+                                <td>Purchase Order receiving and checking</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>Proforma Request and Follow-up</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>Receiving and Checking of Proforma Invoice</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td>Proforma Approval</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td>Purchase Order Preparation and get approval by Technical manager</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>6</td>
+                                <td>Submitting of P.O. to EFDA, Follow-up and Collecting Approved P.O (ESW generated PO
+                                    approval).
+                                </td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>7</td>
+                                <td>Send Approved Po to supplier and apply at bank for approval</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>8</td>
+                                <td>Getting Insurance Cover and Receiving of Insurance Policy</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>9</td>
+                                <td>Checking and Recording of Insurance Policy</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+
+                            <!-- Payment Step -->
+                            <tr>
+                                <td colspan="6" style="font-weight: bold; background-color: #f0f0f0;">Payment Step</td>
+                            </tr>
+                            <tr>
+                                <td>10</td>
+                                <td>Typing of L/C application /Undertaking Letter/ and bank Permit and Arranging of
+                                    Documents
+                                    for Bank
+                                </td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>11</td>
+                                <td>Checking of Bank Documents</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>12</td>
+                                <td>Submitting of Documents to Bank and Collecting of Bank Payment Copy and Advices</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>13</td>
+                                <td>Checking of Bank Payment Copy and Bank Advice</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>14</td>
+                                <td>Scan/Fax of Bank Payment Copy and Notifying of the supplier</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>15</td>
+                                <td>Transfer Bank Advice to Finance (for LC , CAD and TT only)</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+
+                            <!-- If there is Amendment (LC ONLY) -->
+                            <tr>
+                                <td colspan="6" style="font-weight: bold; background-color: #f0f0f0;">If there is
+                                    Amendment (LC
+                                    ONLY)
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>16</td>
+                                <td>Receiving and Checking of Amendment Request</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>17</td>
+                                <td>Typing and Submitting of Amendment Request to Bank and Collecting of Amendment text
+                                    from
+                                    Bank
+                                </td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>18</td>
+                                <td>Scan/Fax of Amendment Text And Notifying of L/C Amendment</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+
+                            <!-- Shipment Step -->
+                            <tr>
+                                <td colspan="6" style="font-weight: bold; background-color: #f0f0f0;">Shipment Step</td>
+                            </tr>
+                            <tr>
+                                <td>19</td>
+                                <td>Follow up the shipment status and checking the arrival of goods and original
+                                    documents and
+                                    remind Finance about cash requirement
+                                </td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>20</td>
+                                <td>Collecting of Original Shipping documents and Advices</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>21</td>
+                                <td>Checking of Original Shipping Documents and Advices</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>22</td>
+                                <td>Transferring of Bank Advice to Finance and Sending of copy documents to warehouse
+                                    manager.
+                                </td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+
+                            <!-- Transit Clearance and Delivery Steps -->
+                            <tr>
+                                <td colspan="6" style="font-weight: bold; background-color: #f0f0f0;">Transit Clearance
+                                    and
+                                    Delivery Steps
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>23</td>
+                                <td>To Request Freight Payment , make documents ready, effect freight payment, collect
+                                    Master
+                                    Airway Bill, and submit to clearing agents (AIR- FCA)
+                                    <br/>
+                                    Receive freight Invoice and request bank to effect freight payment, effect freight
+                                    payment
+                                    and container deposit, endorse Bill of lading, make documents ready and submit to
+                                    clearing
+                                    agents ( SEA – FOB)
+                                </td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>24</td>
+                                <td>Make documents ready, collect master Airway Bill, and submit to clearing agents (AIR
+                                    – CPT)
+                                    <br/>
+                                    Request Container deposits , effect payments, endorse Bill of lading, make documents
+                                    ready
+                                    and submit to clearing agents (SEA – C&amp;F)
+                                </td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>25</td>
+                                <td>Receiving draft assessment, Checking and Requesting CPO Payment of Customs Duty and
+                                    Tax
+                                </td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>26</td>
+                                <td>Arrange of CPO Payment and Submit to clearing agents</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>27</td>
+                                <td>Fulfill VDD information requested by customs</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>28</td>
+                                <td>Follow up of Clearance Status (AIR)</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>29</td>
+                                <td>Follow up of Clearance Status (SEA)</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>30</td>
+                                <td>Arrange of Delivery of Goods and Receive GRN from warehouse (AIR) for both
+                                    shipment.
+                                </td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+
+                            <!-- Post Delivery Steps -->
+                            <tr>
+                                <td colspan="6" style="font-weight: bold; background-color: #f0f0f0;">Post Delivery
+                                    Steps
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>31</td>
+                                <td>Request for Claims and Arranging Replacement</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>32</td>
+                                <td>Fill supplier Evaluation data base</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>33</td>
+                                <td>Checking and Recording of Transit Cost</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>34</td>
+                                <td>National Bank Of Ethiopia Clearance(delinquent NBE declaration clearance)</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>35</td>
+                                <td>Maintaining Records of Purchase History of Each Purchase</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>36</td>
+                                <td>Check GRN and Transfer of Purchase Files to Finance Dep’t</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>37</td>
+                                <td>Checking, Recording and requesting of Transport Payment from Djibouti-A.A (for
+                                    unimodal
+                                    transport).
+                                </td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>38</td>
+                                <td>Checking, Recording and requesting of Transport Payment from A.A.-Djibouti</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>39</td>
+                                <td>Submitting of Interchange Receipt to ESL, Receiving of Credit Note and Transferring
+                                    of
+                                    Credit Note to Finance
+                                </td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </main>
+        </t>
+    </template>
+    <record id="action_report_import_checklist" model="ir.actions.report">
+        <field name="name">Import Process Checklist</field>
+        <field name="model">purchase.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">custom_purchase_order.report_import_checklist_document</field>
+        <field name="report_file">custom_purchase_order.report_import_checklist_document</field>
+        <field name="binding_model_id" ref="purchase.model_purchase_order"/>
+        <field name="binding_type">report</field>
+        <!--field name="print_report_name">'GRF - %s' % (object.name)</field-->
+    </record>
+</odoo>

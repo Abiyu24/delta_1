@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_proforma_invoice">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <div class="row">
+                        <div class="col-6">
+                            <h2>PROFORMA INVOICE</h2>
+                            <div>No:
+                                <span t-field="record.proforma_invoice_no"/>
+                            </div>
+                            <div>Date:
+                                <span t-field="record.proforma_invoice_date" t-options="{'widget': 'date'}"/>
+                            </div>
+                        </div>
+                        <div class="col-6 text-right">
+                            <div t-if="record.company_id.logo">
+                                <img t-att-src="'data:image/png;base64,%s' % record.company_id.logo"
+                                     style="max-height: 100px;"/>
+                            </div>
+                            <h3 t-field="record.company_id.name"/>
+                        </div>
+                    </div>
+
+                    <div class="row mt-4">
+                        <div class="col-6">
+                            <strong>Supplier:</strong>
+                            <div t-field="record.vendor_id"/>
+                        </div>
+                        <div class="col-6">
+                            <strong>Shipping Terms:</strong>
+                            <div t-field="record.incoterm"/>
+                        </div>
+                    </div>
+
+                    <div class="row mt-4">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Description</th>
+                                    <th>Quantity</th>
+                                    <th>Unit Price</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="record.line_ids" t-as="line">
+                                    <td>
+                                        <span t-esc="line_index + 1"/>
+                                    </td>
+                                    <td t-field="line.product_id.name"/>
+                                    <td t-field="line.quantity"/>
+                                    <td t-field="line.price_unit"/>
+                                    <td t-field="line.price_total"/>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td colspan="4" class="text-right">
+                                        <strong>Total:</strong>
+                                    </td>
+                                    <td t-field="record.total_amount"/>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <strong>Payment Terms:</strong>
+                            <div t-field="record.payment_term"/>
+                        </div>
+                    </div>
+
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <strong>Validity:</strong>
+                            <div t-field="record.validity_period" t-options="{'widget': 'date'}"/>
+                        </div>
+                    </div>
+
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <strong>Terms AND Conditions:</strong>
+                            <div t-field="record.terms_conditions"/>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+    <report
+            id="action_report_proforma_invoice"
+            string="Proforma Invoice"
+            model="foreign.create.rfq"
+            report_type="qweb-pdf"
+            name="custom_purchase_order.report_proforma_invoice"
+            file="custom_purchase_order.report_proforma_invoice"
+            attachment_use="False"
+    />
+</odoo>

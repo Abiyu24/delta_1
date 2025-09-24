@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Sequence for Proforma Invoices -->
+    <record id="seq_proforma_invoice" model="ir.sequence">
+        <field name="name">Proforma Invoice</field>
+        <field name="code">proforma.invoices</field>
+        <field name="prefix">PROF/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+        <field name="implementation">standard</field>
+        <field name="active">True</field>
+    </record>
+
+    <!-- Sequence for Proforma Invoice Numbers -->
+    <record id="seq_proforma_invoice_no" model="ir.sequence">
+        <field name="name">Proforma Invoice Number</field>
+        <field name="code">proforma.invoices.no</field>
+        <field name="prefix">PI-</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+        <field name="implementation">standard</field>
+        <field name="active">True</field>
+    </record>
+</odoo>

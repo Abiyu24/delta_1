@@ -1,0 +1,20 @@
+<odoo>
+    <data>
+
+        <!-- Define the list view for mail.mail -->
+        <record id="view_custom_mail_mail_list" model="ir.ui.view">
+            <field name="name">mail.mail.list</field>
+            <field name="model">mail.mail</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="subject"/>
+                    <field name="email_from"/>
+                    <field name="email_to"/>
+                    <field name="date"/>
+                    <field name="state"/>  <!-- Display the state of the email -->
+                </list>
+            </field>
+        </record>
+
+    </data>
+</odoo>
